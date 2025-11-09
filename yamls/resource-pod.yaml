@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: resources-pod
+spec:
+  containers:
+  - name: apache-conteiner
+    image: httpd
+    resources:
+      requests:
+        cpu: "500m"
+        memory: "128Mi"
+      limits:
+        cpu: "1000"
+        memory: "256Mi"
+
+  - name: redis-conteiner
+    image: redis
+    resources:
+      requests:
+        cpu: "400m"
+        memory: "64Mi"
+      limits:
+        cpu: "500"
+        memory: "128Mi"
